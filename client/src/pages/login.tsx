@@ -27,9 +27,10 @@ export default function Login() {
   const loginMutation = useMutation({
     mutationFn: (data: { username: string; password: string }) =>
       apiRequest("POST", "/api/auth/login", data),
-    onSuccess: (user: User) => {
+    onSuccess: async (user: User) => {
       queryClient.setQueryData(["/api/auth/me"], user);
-      toast({ title: "Welcome back!", description: `Logged in as ${user.firstName}` });
+      await queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
+      toast({ title: "Welcome back!", description: `Logged in as ${user.firstName || user.username}` });
       setLocation("/");
     },
     onError: () => {
@@ -39,8 +40,9 @@ export default function Login() {
 
   const registerMutation = useMutation({
     mutationFn: (data: InsertUser) => apiRequest("POST", "/api/auth/register", data),
-    onSuccess: (user: User) => {
+    onSuccess: async (user: User) => {
       queryClient.setQueryData(["/api/auth/me"], user);
+      await queryClient.invalidateQueries({ queryKey: ["/api/auth/me"] });
       toast({ title: "Welcome to ProConnect!", description: "Your account has been created." });
       setLocation("/");
     },

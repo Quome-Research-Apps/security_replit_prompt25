@@ -84,11 +84,11 @@ export function Header({ currentUser, onSearch }: HeaderProps) {
             <Bell className="h-5 w-5" />
           </Button>
           <ThemeToggle />
-          <Link href={currentUser ? `/profile/${currentUser.id}` : "/login"}>
+          <Link href={currentUser?.id ? `/profile/${currentUser.id}` : "/login"}>
             <Avatar className="h-8 w-8 cursor-pointer" data-testid="avatar-user">
               <AvatarImage src={currentUser?.profilePhoto || undefined} />
               <AvatarFallback className="bg-primary text-primary-foreground text-sm">
-                {currentUser ? `${currentUser.firstName?.[0] || ''}${currentUser.lastName?.[0] || ''}` : 'U'}
+                {currentUser?.firstName ? `${currentUser.firstName[0]}${currentUser.lastName?.[0] || ''}` : 'U'}
               </AvatarFallback>
             </Avatar>
           </Link>
